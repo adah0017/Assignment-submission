@@ -1,0 +1,104 @@
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #f4ddb7;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.page h1 {
+  background-color: #f7e6c4;
+  border: 2px solid black;
+  padding: 15px 25px;
+  display: inline-block;
+  border-radius: 0px;   /* square corners */
+}
+
+.page {
+  background-color: #f7e6c4;
+  padding: 15px;
+  text-align: center;
+  border-bottom: 3px solid #00000030;
+}
+
+.page {
+    width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+h1 {
+    text-align: center;
+    color: #01070c;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.intro {
+    text-align: center;
+    font-size: 18px;
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    line-height: 1.6;
+}
+
+.vis-section {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-bottom: 100px;
+    
+}
+
+.chart {
+    flex: 1;
+}
+
+.description {
+    flex: 1;
+    padding-left: 30px;
+}
+
+.description h3 {
+    color: #0b3d91;
+    margin-top: 0;
+}
+
+.description p {
+    line-height: 1.6;
+}
+
+h2 {
+    color: #050505;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.footer {
+  margin-top: 40px;
+  padding: 15px;
+  font-size: 14px;
+  background-color: #f4ddb7;
+  border-top: 2px solid #00000020;
+  color: #000;
+}
+
+#vis1,
+#vis2,
+#vis3,
+#vis4,
+#vis5,
+#vis6,
+#vis7,
+#vis8,
+#vis9,
+#vis10 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.vega-embed {
+    width: 100%;
+}

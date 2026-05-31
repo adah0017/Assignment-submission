@@ -1,0 +1,65 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+
+  "title": "Tourist Arrivals vs Spending by Country",
+
+  "width": 300,
+  "height": 300,
+
+  "data": {
+    "url": "spending.csv"
+  },
+
+  "transform": [
+    {
+      "calculate": "datum.Trips / 1000000",
+      "as": "Trips_million"
+    },
+
+    {
+      "fold": ["Trips_million", "Spending_billion"],
+      "as": ["Metric", "Value"]
+    }
+  ],
+
+  "mark": "bar",
+
+  "encoding": {
+    "x": {
+      "field": "Country",
+      "type": "nominal",
+      "title": "Country"
+    },
+
+    "y": {
+      "field": "Value",
+      "type": "quantitative",
+      "title": "Value (Scaled)"
+    },
+
+    "color": {
+      "field": "Metric",
+      "type": "nominal",
+      "title": "Indicator"
+    },
+
+    "tooltip": [
+      {"field": "Country", "type": "nominal"},
+      {"field": "Metric", "type": "nominal"},
+      {"field": "Value", "type": "quantitative"}
+    ]
+  },
+  "config": {
+    "background": "#f4ddb7",
+    "view": {
+      "fill": "#f4ddb7",
+      "stroke": null
+    },
+    
+    "axis": {
+      "grid": false,
+      "domain": false,
+      "tickColor": "transparent"
+    }
+  }
+}

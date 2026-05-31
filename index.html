@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Australia's International Tourism</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="page">
+
+        <h1>Australia's International Tourism</h1>
+
+        <p class="intro">
+            This visualisation explores international tourism trends in Australia using visitor arrivals, tourism spending, visitor behaviour and regional tourism distribution.
+        </p>
+
+
+        <div class="vis-section">
+
+            <div class="chart">
+                <div id="vis1"></div>
+            </div>
+
+            <div class="description">
+                <h2>Who Visits Australia the Most?</h2>
+
+                <p>
+                    New Zealand recorded the highest number of visitor arrivals, followed by China and the United States. These countries play a significant role in supporting Australia's tourism industry.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="vis-section reverse">
+
+            <div class="description">
+                <h2>Which Countries Spend the Most Money?</h2>
+
+                <p>
+                    China contributed approximately $8.1 billion in tourism spending, making it Australia's highest value international tourism market despite having fewer trips than New Zealand. 
+                    While New Zealand contributes the highest number of trips, China generates the greatest tourism expenditure. This shows that visitor volume does not always correspond to economic contribution.
+
+                </p>
+
+            </div>
+
+            <div class="chart">
+                <div id="vis2"></div>
+            </div>
+
+        </div>
+
+        <div class="vis-section">
+
+            <div class="chart">
+                <div id="vis3"></div>
+            </div>
+
+            <div class="description">
+                <h2>Which Visitors Stay The Longest In Australia?</h2>
+
+                <p>
+                    China contributes the largest share of visitor spending nights in Australia, followed by India and the United Kingdom, indicating that visitors from these countries tend to stay for longer periods.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="vis-section reverse">
+
+            <div class="description">
+                <h2>Where Do Australia's International Visitors Come From?</h2>
+
+                <p>
+                    New Zealand remains Australia's largest visitor market, reflecting strong travel connections between the two countries. China and India are also significant contributors, while the United States and the United Kingdom continue to provide substantial visitor numbers from outside the Asia-Pacific region.
+                    The distribution highlights Australia's strong tourism ties with neighbouring Asian countries, while also demonstrating its appeal to long-haul travellers from North America and Europe. Together, these markets form the foundation of Australia's international tourism industry.
+                </p>
+
+            </div>
+
+            <div class="chart">
+                <div id="vis4"></div>
+            </div>
+
+        </div>
+
+        <div class="vis-section">
+
+            <div class="chart">
+                <div id="vis5"></div>
+            </div>
+
+            <div class="description">
+                <h2>How Unevenly Is International Tourism Distributed Across Australian States?</h2>
+
+                <p>
+                    There is a substantial difference in international visitor share across Australian states. New South Wales attracts more than one-third of all international visitors, while the Northern Territory attracts less than 1%. This demonstrates the unequal distribution of tourism activity across the country.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="vis-section reverse">
+
+            <div class="description">
+                <h2>How Do Visitor Arrivals and Spending in Australia Differ Across Countries?</h2>
+
+                <p>
+                    New Zealand sends the most visitors to Australia, while China spends the most money. This shows that having more visitors does not always mean a country contributes more economically.
+
+                </p>
+
+            </div>
+
+            <div class="chart">
+                <div id="vis6"></div>
+            </div>
+
+        </div>
+
+        <div class="vis-section">
+
+            <div class="chart">
+                <div id="vis7"></div>
+            </div>
+
+            <div class="description">
+                <h2>Which Countries Deliver the Greatest Overall Tourism Value?</h2>
+
+                <p>
+                    Larger bubbles represent countries whose visitors spend more time in Australia, while higher positions indicate greater tourism expenditure. China stands out as Australia's most influential tourism market due to its high spending and substantial visitor nights.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="vis-section reverse">
+
+            <div class="description">
+                <h2>Comparing Visitor Trips and Length of Stay</h2>
+
+                <p>
+                    New Zealand records the highest number of visitor trips, although visitors tend to stay for shorter periods. India contributes fewer trips but generates a substantial number of visitor nights, indicating longer average stays. China stands out by combining both high tourism activity and the highest number of visitor nights, making it one of Australia's most significant tourism markets.
+                </p>
+
+            </div>
+
+            <div class="chart">
+                <div id="vis8"></div>
+            </div>
+
+        </div>
+
+        <div class="vis-section">
+
+            <div class="chart">
+                <div id="vis9"></div>
+            </div>
+
+            <div class="description">
+                <h2>Which Australian States Attract the Most International Visitors?</h2>
+
+                <p>
+                    New South Wales attracts the largest share of international visitors, followed by Victoria and Queensland. Together, these three states account for the majority of Australia's international tourism activity.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="vis-section reverse">
+
+            <div class="description">
+                <h2>Where Are International Visitors Concentrated Across Australia?</h2>
+
+                <p>
+                    Larger symbols indicate states that attract a greater share of international arrivals. New South Wales, Victoria and Queensland dominate Australia's tourism landscape, reflecting the concentration of major cities, attractions and tourism infrastructure in these regions.
+                    The map highlights the strong concentration of international tourism along Australia's eastern coast.
+                </p>
+            </div>
+
+            <div class="chart">
+                <div id="vis10"></div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <p>Name: Akanksha Dahiya</p>
+            <p>Student ID: 35780932</p>
+            <p>Data Sources: https://www.abs.gov.au/articles/overseas-arrivals-and-departures-australia-2024-25-financial-year#countries-where-visitors-came-from & https://www.tra.gov.au/en/tourism-statistics/international-tourism-results/international-tourism-results-december-2024#ref5
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+
+        vegaEmbed('#vis1', 'vis1.json');
+        vegaEmbed('#vis2', 'vis2.json');
+        vegaEmbed('#vis3', 'vis3.json');
+        vegaEmbed('#vis4', 'vis4.json');
+        vegaEmbed('#vis5', 'vis5.json');
+        vegaEmbed('#vis6', 'vis6.json');
+        vegaEmbed('#vis7', 'vis7.json');
+        vegaEmbed('#vis8', 'vis8.json');
+        vegaEmbed('#vis9', 'vis9.json');
+        vegaEmbed('#vis10', 'vis10.json');
+
+    </script>
+
+</body>
+
+</html>

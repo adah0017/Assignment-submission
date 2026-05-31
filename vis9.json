@@ -1,0 +1,102 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+
+  "title": "Visitor Distribution",
+
+  "width": 650,
+  "height": 350,
+
+  "data": {
+    "url": "state.csv"
+  },
+
+
+  "encoding": {
+
+    "x": {
+      "field": "State",
+      "type": "ordinal",
+      "sort": [
+        "New South Wales",
+        "Victoria",
+        "Queensland",
+        "Western Australia",
+        "South Australia",
+        "Australian Capital Territory",
+        "Tasmania",
+        "Northern Territory"
+      ],
+      "title": "Australian States and Territories"
+    },
+
+    "y": {
+      "field": "Proportion",
+      "type": "quantitative",
+      "title": "Proportion of Visitor Arrivals (%)"
+    },
+
+    "tooltip": [
+      {
+        "field": "State",
+        "type": "nominal"
+      },
+      {
+        "field": "Proportion",
+        "type": "quantitative",
+        "title": "Visitor Share (%)"
+      }
+    ],
+
+    "color": {
+      "value": "#f28e2b"
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "line": true,
+        "point": {
+          "filled": true,
+          "size": 80
+        },
+        "opacity": 0.7
+      }
+    },
+
+    {
+      "transform": [
+        {
+          "filter": "datum.State == 'New South Wales'"
+        }
+      ],
+
+      "mark": {
+        "type": "text",
+        "dy": -20,
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+
+      "encoding": {
+        "text": {
+          "value": "Highest share"
+        }
+      }
+    }
+  ],
+  
+  "config": {
+    "background": "#f4ddb7",
+    "view": {
+      "fill": "#f4ddb7",
+      "stroke": null
+    },
+    
+    "axis": {
+      "grid": false,
+      "domain": false,
+      "tickColor": "transparent"
+    }
+  }
+}

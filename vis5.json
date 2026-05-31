@@ -1,0 +1,81 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+
+  "title": "Uneven Tourism Distribution",
+
+  "width": 300,
+  "height": 300,
+
+  "data": {
+    "url": "state.csv"
+  },
+
+  "encoding": {
+    "y": {
+      "field": "State",
+      "type": "nominal",
+      "sort": "-x"
+    },
+
+    "x": {
+      "field": "Proportion",
+      "type": "quantitative",
+      "title": "Visitor Share (%)"
+    }
+  },
+
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "size": 3,
+        "color": "black"
+      }
+    },
+
+    {
+      "mark": {
+        "type": "circle",
+        "size": 100
+      },
+      "encoding": {
+        "color": {
+          "field": "State",
+          "type": "nominal",
+          "legend": {
+            "title": "States"
+          }
+        }
+      }
+    },
+
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8
+      },
+      "encoding": {
+        "text": {
+          "field": "Proportion",
+          "type": "quantitative"
+        }
+      }
+    }
+  ],
+
+  "config": {
+    "background": "#f4ddb7",
+
+    "view": {
+      "fill": "#f4ddb7",
+      "stroke": null
+    },
+
+    "axis": {
+      "grid": false,
+      "domain": false,
+      "tickColor": "transparent"
+    }
+  }
+}

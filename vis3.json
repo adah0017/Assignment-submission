@@ -1,0 +1,58 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+
+  "description": "A donut chart showing the share of tourist nights by country.",
+
+  "title": "Visitor Nights",
+
+  "width": 400,
+  "height": 300,
+
+  "data": {
+    "url": "spending.csv"
+  },
+
+  "mark": {
+    "type": "arc",
+    "innerRadius": 50
+  },
+
+  "encoding": {
+
+    "theta": {
+      "field": "Nights_million",
+      "type": "quantitative"
+    },
+
+    "color": {
+      "field": "Country",
+      "type": "nominal",
+      "title": "Country"
+    },
+
+    "tooltip": [
+      {
+        "field": "Country",
+        "type": "nominal"
+      },
+      {
+        "field": "Nights_million",
+        "type": "quantitative",
+        "title": "Nights Stayed (Million)"
+      }
+    ]
+  },
+  "config": {
+    "background": "#f4ddb7",
+    "view": {
+      "fill": "#f4ddb7",
+      "stroke": null
+    },
+    
+    "axis": {
+      "grid": false,
+      "domain": false,
+      "tickColor": "transparent"
+    }
+  }
+}

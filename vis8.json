@@ -1,0 +1,79 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+
+  "title": "Travel Behaviour",
+
+  "data": {
+    "url": "spending.csv"
+  },
+
+  "transform": [
+    {
+      "calculate": "datum.Trips / 1000000",
+      "as": "Trips_million"
+    },
+    {
+      "fold": ["Trips_million", "Nights_million"],
+      "as": ["Metric", "Value"]
+    }
+  ],
+
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 3
+  },
+
+  "width": 200,
+  "height": 300,
+
+  "encoding": {
+
+    "x": {
+      "field": "Country",
+      "type": "nominal",
+      "title": "Country"
+    },
+
+    "y": {
+      "field": "Value",
+      "type": "quantitative"
+    },
+
+    "color": {
+      "field": "Metric",
+      "type": "nominal"
+    },
+
+    "column": {
+      "field": "Metric",
+      "type": "nominal",
+      "title": ""
+    },
+
+    "tooltip": [
+      {"field": "Country", "type": "nominal"},
+      {"field": "Metric", "type": "nominal"},
+      {"field": "Value", "type": "quantitative"}
+    ]
+  },
+
+  "resolve": {
+    "scale": {
+      "y": "independent"
+    }
+  },
+  "config": {
+    "background": "#f4ddb7",
+    "view": {
+      "fill": "#f4ddb7",
+      "stroke": null
+    },
+    
+    "axis": {
+      "grid": false,
+      "domain": false,
+      "tickColor": "transparent"
+    }
+  }
+}

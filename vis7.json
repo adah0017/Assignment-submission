@@ -1,0 +1,95 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+
+  "description": "Bubble chart showing tourism contribution by country.",
+
+  "title": "Tourism Impact",
+
+  "width": 400,
+  "height": 400,
+
+  "data": {
+    "url": "spending.csv"
+  },
+
+  "params": [
+    {
+      "name": "view",
+      "select": "interval",
+      "bind": "scales"
+    }
+  ],
+
+  "mark": {
+    "type": "circle",
+    "opacity": 0.7,
+    "stroke": "black",
+    "strokeWidth": 1
+  },
+
+  "encoding": {
+
+    "x": {
+      "field": "Trips",
+      "type": "quantitative",
+      "title": "Number of Trips"
+    },
+
+    "y": {
+      "field": "Spending_billion",
+      "type": "quantitative",
+      "title": "Tourism Spending (Billion AUD)",
+      "scale": {
+        "zero": false
+      }
+    },
+
+    "size": {
+      "field": "Nights_million",
+      "type": "quantitative",
+      "title": "Nights Stayed (Million)",
+      "scale": {
+        "range": [200, 2000]
+      }  
+    },
+
+    "color": {
+      "field": "Country",
+      "type": "nominal"
+    },
+
+    "tooltip": [
+      {
+        "field": "Country",
+        "type": "nominal"
+      },
+      {
+        "field": "Trips",
+        "type": "quantitative"
+      },
+      {
+        "field": "Spending_billion",
+        "type": "quantitative",
+        "title": "Spending (Billion AUD)"
+      },
+      {
+        "field": "Nights_million",
+        "type": "quantitative",
+        "title": "Nights Stayed (Million)"
+      }
+    ]
+  },
+  "config": {
+    "background": "#f4ddb7",
+    "view": {
+      "fill": "#f4ddb7",
+      "stroke": null
+    },
+    
+    "axis": {
+      "grid": false,
+      "domain": false,
+      "tickColor": "transparent"
+    }
+  }
+}

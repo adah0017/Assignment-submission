@@ -1,0 +1,111 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+
+  "description": "A scatterplot showing tourism trips and spending by international visitors to Australia.",
+
+  "title": "Tourism Spending",
+
+  "width": 400,
+  "height": 300,
+
+  "data": {
+    "url": "spending.csv"
+  },
+
+  "layer": [
+    {
+      "mark": {
+        "type": "point",
+        "size": 400
+      }
+    },
+
+    {
+      "transform": [
+        {
+          "filter": "datum.Country == 'China'"
+        }
+      ],
+
+      "mark": {
+        "type": "text",
+        "dx": 20,
+        "dy": -10,
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+
+      "encoding": {
+        "x": {
+          "field": "Trips",
+          "type": "quantitative"
+        },
+
+        "y": {
+          "field": "Spending_billion",
+          "type": "quantitative"
+        },
+
+        "text": {
+          "value": "China: $8.1B spent"
+        }
+      }
+    }
+  ],
+
+  "encoding": {
+
+    "x": {
+      "field": "Trips",
+      "type": "quantitative",
+      "title": "Number of Trips"
+    },
+
+    "y": {
+      "field": "Spending_billion",
+      "type": "quantitative",
+      "title": "Tourism Spending (Billion AUD)"
+    },
+
+    "color": {
+      "field": "Country",
+      "type": "nominal",
+      "title": "Country"
+    },
+
+    "tooltip": [
+      {
+        "field": "Country",
+        "type": "nominal"
+      },
+      {
+        "field": "Trips",
+        "type": "quantitative",
+        "title": "Trips"
+      },
+      {
+        "field": "Spending_billion",
+        "type": "quantitative",
+        "title": "Spending (Billion AUD)"
+      },
+      {
+        "field": "Nights_million",
+        "type": "quantitative",
+        "title": "Nights Stayed (Million)"
+      }
+    ]
+  },
+  "config": {
+    "background": "#f4ddb7",
+    "view": {
+      "fill": "#f4ddb7",
+      "stroke": null
+    },
+    
+    "axis": {
+      "grid": false,
+      "domain": false,
+      "tickColor": "transparent"
+    }
+  }
+}
